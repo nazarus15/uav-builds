@@ -1,30 +1,46 @@
-# Карта підключень
+# Карта підключень — SpeedyBee F405 V4 (ArduPilot)
+
+Джерело: сторінка плати в документації ArduPilot — [Speedy Bee F4 V3/V4](https://ardupilot.org/copter/docs/common-speedybeef4-v3.html). Ціль прошивки: `speedybeef4v4`.
 
 ## UART-порти
 
-Номер `SERIALx` в ArduPilot не завжди збігається з написом UARTx на платі. Відповідність брати зі сторінки плати в документації ArduPilot (Hardware → <назва плати>).
+На платі піни підписані `Rn` / `Tn`: `Rn` — прийом UARTn, `Tn` — передача UARTn.
 
-| Порт на платі | SERIALx | Пристрій | SERIALx_PROTOCOL | SERIALx_BAUD | Примітка |
+| Порт на платі | SERIALx | Призначення за замовчуванням | Пристрій на борту | SERIALx_PROTOCOL | Підключення |
 |---|---|---|---|---|---|
-| USB | SERIAL0 | Mission Planner | 2 (MAVLink2) | | |
-| | | Приймач BAYCKRC ELRS 2.4 | 23 (RCIN) | | CRSF |
-| | | GPS M10 | 5 (GPS) | 115 | Компас окремо по I2C |
-| | | VTX Reaper Extreme | 44 (IRC Tramp) | | Тільки TX FC → Tramp VTX |
-| | | | | | |
+| USB | SERIAL0 | USB | Mission Planner | 2 (MAVLink2) | USB-C |
+| UART1 | SERIAL1 | DJI VTX (роз'єм DJI) | Вільний (аналогове відео) | залишити / вимкнути | — |
+| UART2 | SERIAL2 | Приймач (RCIN) | BAYCKRC ELRS 2.4 | 23 (RCIN) | RX приймача → **T2**, TX приймача → **R2**, 5V, GND |
+| UART3 | SERIAL3 | Вільний | Foxeer Reaper Extreme (Tramp) | 44 (IRC Tramp) | Tramp VTX → **T3** |
+| UART4 | SERIAL4 | Bluetooth-модуль | — | ArduPilot не використовує | — |
+| UART5 | SERIAL5 | Телеметрія ESC | Не використовується (BLHeli_S без телеметрії) | — | Роз'єм ESC |
+| UART6 | SERIAL6 | GPS | GPS M10 | 5 (GPS) | TX GPS → **R6**, RX GPS → **T6**, 5V, GND |
 
-Порти заповнити за сторінкою SpeedyBee F405 V4 у документації ArduPilot.
+Для CRSF/ELRS потрібні обидва дроти: приймач підключається і до R2, і до T2 (двосторонній зв'язок, телеметрія та link quality).
 
 ## Інші підключення
 
 | Сигнал | Пад на FC | Пристрій | Примітка |
 |---|---|---|---|
-| I2C (SCL/SDA) | | Компас | |
-| Buzzer +/- | | Бузер | |
-| Відео вхід | | Камера | |
-| Відео вихід | | VTX | |
-| 5V / 9V / 10V | | | Хто звідки живиться |
-| Датчик струму | | ESC | Коефіцієнт → `BATT_AMP_PERVLT` |
+| I2C SDA / SCL | SDA, SCL | Компас GPS-модуля | Вбудованого компаса на FC немає |
+| CAM | CAM | Камера (відео) | Вбудований OSD AT7456E, `OSD_TYPE` = 1 |
+| VTX | VTX | Reaper Extreme (відео) | |
+| Живлення VTX | VBAT (напряму від паку) | Reaper Extreme | Вхід VTX 9–36 В; від 9 В BEC плати (2 А) 2.5 Вт VTX не живити |
+| Живлення камери | 5 В з VTX або 5 В FC | Камера | |
+| Бузер | BZ+ / BZ− | Бузер | Перевірити підтримку пада в прошивці ArduPilot для цієї плати |
+| LED | LED (PWM9) | — | Для стрічки NeoPixel, не використовується |
+| Мотори M1–M4 | Роз'єм ESC (8 pin) | BLS 55A | DShot; двосторонній DShot можливий на виходах 1–4 |
+| Датчик струму | Роз'єм ESC | BLS 55A | `BATT_CURR_PIN` = 11, `BATT_AMP_PERVLT` = 52.7 (стартове) |
+| Напруга | Роз'єм ESC | Пак 6S | `BATT_VOLT_PIN` = 10, `BATT_VOLT_MULT` = 11.2 (стартове) |
+
+## Живлення
+
+| Шина | Звідки | Хто живиться |
+|---|---|---|
+| VBAT 6S (18.0–25.2 В) | Пак через ESC | ESC, FC, VTX |
+| 9 В / 2 А | BEC FC | Вільна (призначена для HD VTX) |
+| 5 В / 2 А | BEC FC | Приймач, GPS, бузер, камера |
 
 ## Схема
 
-Фото або схему класти поруч: `wiring/wiring-revA.png` (зображення схем дозволені в git).
+Після пайки сфотографувати плату з обох боків і покласти схему сюди: `wiring/wiring-revA.png`.
