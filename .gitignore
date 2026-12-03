@@ -1,0 +1,37 @@
+# Логи польотів: зберігаються в Google Drive
+*.bin
+*.BIN
+*.tlog
+*.tlog.raw
+*.log
+*.rlog
+
+# Медіа: зберігаються в Google Drive
+*.mp4
+*.MP4
+*.avi
+*.AVI
+*.mov
+*.ts
+*.jpg
+*.JPG
+*.jpeg
+*.png
+*.heic
+!docs/**/*.png
+!builds/*/wiring/*.png
+!_template/wiring/*.png
+
+# Даташити й чеки: Google Drive
+*.pdf
+
+# Прошивки (бінарники качаються з офіційних джерел, у git тільки версії)
+*.apj
+*.hex
+
+# Службові файли
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+~$*
