@@ -14,7 +14,7 @@
 | UART3 | SERIAL3 | Вільний | Foxeer Reaper Extreme (Tramp) | 44 (IRC Tramp) | Tramp VTX → **T3** |
 | UART4 | SERIAL4 | Bluetooth-модуль | — | ArduPilot не використовує | — |
 | UART5 | SERIAL5 | Телеметрія ESC | Не використовується (BLHeli_S без телеметрії) | — | Роз'єм ESC |
-| UART6 | SERIAL6 | GPS | GPS M10 | 5 (GPS) | TX GPS → **R6**, RX GPS → **T6**, 5V, GND |
+| UART6 | SERIAL6 | GPS | HGLRC M100-5883 | 5 (GPS) | TX GPS → **R6**, RX GPS → **T6**, 5V, GND. 115200 бод, ArduPilot налаштовує модуль сам |
 
 Для CRSF/ELRS потрібні обидва дроти: приймач підключається і до R2, і до T2 (двосторонній зв'язок, телеметрія та link quality).
 
@@ -22,12 +22,12 @@
 
 | Сигнал | Пад на FC | Пристрій | Примітка |
 |---|---|---|---|
-| I2C SDA / SCL | SDA, SCL | Компас GPS-модуля | Вбудованого компаса на FC немає. GPS на верхній пластині, стрілкою вперед |
+| I2C SDA / SCL | SDA, SCL | Компас QMC5883 на M100-5883 | SCL → SCL, SDA → SDA. Вбудованого компаса на FC немає. GPS на верхній пластині, стрілкою вперед |
 | CAM | CAM | Камера (відео) | Вбудований OSD AT7456E, `OSD_TYPE` = 1 |
 | VTX | VTX | Reaper Extreme (відео) | Антена Lollipop SMA через пігтейл MMCX → SMA, SMA закріпити на рамі |
 | Живлення VTX | VBAT (напряму від паку) | Reaper Extreme | Вхід VTX 9–36 В; від 9 В BEC плати (2 А) 2.5 Вт VTX не живити |
 | Живлення камери | 5 В з VTX або 5 В FC | Камера | |
-| Бузер | BZ+ / BZ− | Бузер | Перевірити підтримку пада в прошивці ArduPilot для цієї плати |
+| Бузер | BZ+ / BZ−, GND | VIFLY Finder 2 | GND → GND, два інші дроти → BZ+ і BZ−. Заряджається від FC, працює й без паку. Підтримку бузер-пада в ArduPilot для цієї плати перевірити на першому запуску (пищить на arm/disarm) |
 | LED | LED (PWM9) | — | Для стрічки NeoPixel, не використовується |
 | Мотори M1–M4 | Роз'єм ESC (8 pin) | BLS 55A | DShot; двосторонній DShot можливий на виходах 1–4 |
 | Датчик струму | Роз'єм ESC | BLS 55A | `BATT_CURR_PIN` = 11, `BATT_AMP_PERVLT` = 52.7 (стартове) |
