@@ -1,4 +1,6 @@
-# Передпольотний чеклист
+# Передпольотний чеклист (ArduPilot)
+
+> Поки борт літає на Betaflight за програмою FTP-001, діє повна версія чеклистів і аварійних процедур: [SOP-001 (Google Doc)](https://docs.google.com/document/d/1-ScCf5SE5WedlOYEtE4vhCaKNUwomjpl0IPYhLjj-AM/edit). Цей файл — короткий чеклист для етапу ArduPilot.
 
 ## Борт
 

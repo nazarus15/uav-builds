@@ -5,10 +5,11 @@
 | | |
 |---|---|
 | **Ревізія** | Rev A |
-| **Статус** | Збирання |
+| **Статус** | Наземні перевірки, програма льотних випробувань [FTP-001](flight-tests/), етап 0 |
 | **Призначення** | Навчальний борт: ArduPilot на FPV-платформі, далекі польоти, режими з GPS (AltHold, Loiter, RTL) |
-| **Автопілот** | ArduCopter, ціль `speedybeef4v4` (ще не прошито) |
-| **Актуальні параметри** | ще немає, план у [`params/changelog.md`](params/changelog.md) |
+| **Автопілот** | Зараз Betaflight (таргет `SPEEDYBEEF405V4`) на час FTP-001. Після неї перехід на ArduCopter `speedybeef4v4` за окремою програмою FTP-002 |
+| **Актуальні параметри** | Betaflight: [`params/betaflight/`](params/betaflight/). ArduPilot: план у [`params/changelog.md`](params/changelog.md) |
+| **Льотні випробування** | [`flight-tests/`](flight-tests/): програма, процедури, журнал, сесії |
 | **BOM** | [таблиця BOM](https://docs.google.com/spreadsheets/d/1RQp3eeCCh49ILBeSKkEZEngDaWIv4euYzK-_yUWCEzc/edit) |
 | **Drive** | [UAV Builds / fpv10-mark4](https://drive.google.com/drive/folders/1UlVg9hRg3YakT5ATU_FMBoBWaMDCTT_r) |
 
@@ -24,7 +25,7 @@
 | Конденсатор | Rubycon 50 В 1000 мкФ | На силових падах ESC |
 | GPS + компас | HGLRC M100-5883 | u-blox M10 + компас QMC5883, 7.7 г. Отримано. Монтаж на верхній пластині |
 | Приймач | BAYCKRC ELRS 2.4 ГГц v1.0 (2022) | UART2, CRSF, антена з комплекту. Прошивку ELRS перевірити, див. [`firmware/`](firmware/versions.md) |
-| Камера | Аналогова 19 мм | Подарунок, модель уточнити |
+| Камера | CarbonBird carbon-i25sp (CCD, PAL) | Живлення 11–13 В від регульованого DC-DC (струмові характеристики невідомі, перевірка TP-0.09). Друковане кріплення на передні стійки з регулюванням нахилу |
 | VTX | Foxeer Reaper Extreme 2.5 Вт (маркування 5G) | UART3 Tramp, MMCX, 20×20, живлення від VBAT |
 | Антена VTX | Foxeer Lollipop 4 Plus RHCP, SMA | Через пігтейл MMCX → SMA (купити) |
 | АКБ | P1: 6S3P, Samsung INR21700-50E × 18, XT60 | Зібрано, тестується. Див. [`battery/`](battery/) |
@@ -35,7 +36,7 @@
 | | |
 |---|---|
 | Пульт | RadioMaster Boxer ELRS 2.4 ГГц (ELRS 3.3.1, EdgeTX 2.8.4), налаштування з коробки |
-| Окуляри | Skyzone Cobra S V2, комплектні антени |
+| Окуляри | Skyzone Cobra X V4 (аналог, DVR), комплектні антени |
 | Зарядний | Подарунок, модель уточнити (потрібен режим Li-ion 6S і блок живлення) |
 
 ## Вага (оцінка, уточнити зважуванням)
@@ -61,7 +62,7 @@
 | Навантаження на мотор у висінні | ~520 г | 2090 / 4 |
 | Енергія паку | ~318 Вт·год | 21.6 В × 14.7 А·год |
 | Тривалий струм паку | ~29 А | Ліміт 50E: 3 × 9.8 А |
-| Струм у висінні | А | Заміряти: `BAT.Curr` у лозі першого висіння |
+| Струм у висінні | А | Заміряти: Blackbox `amperageLatest` у TP-1.03 (FTP-001) |
 | Час польоту (hover) | хв | Порахувати після першого висіння: 0.8 × 14 700 мА·год / струм висіння |
 
 ## Ризики та обмеження
@@ -77,14 +78,17 @@
 
 ## Що зробити до першого польоту
 
-- [ ] Докупити пропи HQ 10×4.5×3 і пігтейл MMCX → SMA, отримати подарунки (камера, зарядний)
+Перші польоти виконуються на Betaflight за програмою [FTP-001](flight-tests/). Деталі й критерії — розділ 3.1 програми.
+
+- [ ] Дозвіл на польоти в обраному районі (без нього тільки етап 0)
+- [ ] Зарядний пристрій з режимом Li-ion 6S і балансуванням
+- [ ] Пропи HQ 10×4.5×3, 3 комплекти; пігтейл MMCX → SMA
+- [ ] microSD для Blackbox (FAT32, SDHC до 32 ГБ)
 - [ ] Завершити тести паку P1 ([`battery/`](battery/))
-- [ ] Перевірити й оновити ELRS на приймачі до 3.x ([`firmware/`](firmware/versions.md))
-- [ ] Спаяти за [`wiring/uart-map.md`](wiring/uart-map.md)
-- [ ] Прошити ArduCopter, записати версії в [`firmware/versions.md`](firmware/versions.md)
-- [ ] Пройти [`checklists/first-power-up.md`](checklists/first-power-up.md)
-- [ ] Застосувати план параметрів з [`params/changelog.md`](params/changelog.md)
-- [ ] Перший політ за планом у [`flights/flight-log.md`](flights/flight-log.md)
+- [ ] Версії ELRS на приймачі й пульті збігаються ([`firmware/`](firmware/versions.md))
+- [ ] Налаштування Betaflight за інструкцією в Drive, `diff all` → [`params/betaflight/`](params/betaflight/) як `bf01_baseline`
+- [ ] Етап 0 FTP-001: наземні перевірки TP-0.01…TP-0.13
+- [ ] Пірометр, анемометр, вогнетривкий мішок, аптечка; спостерігач з етапу 2
 
 ## Документація
 

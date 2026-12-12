@@ -6,7 +6,7 @@
 
 | Компонент | Прошивка | Версія | Дата перевірки | Звідки |
 |---|---|---|---|---|
-| Польотний контролер (SpeedyBee F405 V4) | — | не прошито ArduPilot | 2026-12-03 | firmware.ardupilot.org → Copter → stable → `speedybeef4v4` |
+| Польотний контролер (SpeedyBee F405 V4) | Betaflight, таргет `SPEEDYBEEF405V4` | **вписати** (Release, формат РРРР.М) | | Betaflight App → Firmware Flasher. На час FTP-001; ArduCopter `speedybeef4v4` пізніше |
 | ESC (SpeedyBee BLS 55A) | BLHeli_S (заводська) | невідома | | — |
 | Приймач (BAYCKRC ELRS 2.4) | ExpressLRS | **перевірити** (залізо v1.0, маркування 2022.1.6) | | ExpressLRS Configurator / WiFi-оновлення |
 | Пульт (Boxer, внутрішній модуль) | ExpressLRS | 3.3.1 | 2026-12-03 | |
