@@ -1,0 +1,38 @@
+# Метадані льотної сесії. Створюється скриптом tools/new_session.py.
+# Числа дублюються в журналі (Google Sheets), тут вони для історії в git і пошуку.
+session: {{SESSION}}
+date: {{DATE}}
+build: {{BUILD}}
+program: FTP-001
+stage: "{{STAGE}}"            # етап FTP-001
+site: "{{SITE}}"
+coordinates: ""               # точка зльоту, ширина/довгота
+permit: ""                    # номер/дата дозволу на польоти
+crew:
+  pilot: Назар
+  observer: ""
+
+weather:
+  wind_ms: null
+  gusts_ms: null
+  wind_dir: ""
+  temp_c: null
+  clouds_visibility: ""
+
+battery:
+  pack: P1
+  cycle: ""                   # P1-C##
+  voltage_before: null        # В, до першого польоту
+  imbalance_mv: null
+  temp_c_before: null
+
+go_nogo: ""                   # GO / NO-GO і причина
+
+flights:
+{{FLIGHTS}}
+
+anomalies: []                 # [ANM-001]
+config_changes: []            # [bf05]
+
+drive_folder: ""              # посилання на Logs/{{SESSION}}/
+report: ""                    # посилання на звіт сесії (копія FRM-001)
