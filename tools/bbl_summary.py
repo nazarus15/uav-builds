@@ -218,7 +218,7 @@ def main():
         elif np is None:
             add("Спектр gyro", "не пораховано: немає numpy (pip install numpy)")
 
-    lines += ["", "_Пороги для порівняння: FTP-001, розділи 8 і 10. Висновки пиши у звіт сесії._", ""]
+    lines += ["", "_Пороги — у програмі перших польотів (Google Doc)._", ""]
     text = "\n".join(lines)
     if a.out:
         a.out.write_text(text, encoding="utf-8")

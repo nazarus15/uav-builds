@@ -2,13 +2,13 @@
 
 Лог кожного польоту лежить у Drive: [fpv10-mark4 / Logs](https://drive.google.com/drive/folders/1NXVQQtZ_zlA16kvjMNXHoBBJENK3_-Xf).
 
-## Перші польоти: Betaflight, програма FTP-001
+## Перші польоти: Betaflight
 
-Перші польоти виконуються на Betaflight за програмою льотних випробувань FTP-001: етапи, тест-пункти, процедури й журнал — у [`../flight-tests/`](../flight-tests/). Числа польотів ведуться в [журналі льотних випробувань](https://docs.google.com/spreadsheets/d/1IA1XM_2taOrTo3Wthm3vPPdBSVKg3SVAO4P3aW5zL8Y/edit), сесії — у `flight-tests/sessions/`.
+Програма, карта польоту і журнал — у [`../flight-tests/`](../flight-tests/). Польоти записуються в [журнал у Google Sheets](https://docs.google.com/spreadsheets/d/1IA1XM_2taOrTo3Wthm3vPPdBSVKg3SVAO4P3aW5zL8Y/edit).
 
-## Чернетка FTP-002: перші польоти на ArduPilot
+## Пізніше: перші польоти на ArduPilot
 
-Після закриття FTP-001 і перепрошивки на ArduCopter. Оформлюється окремою програмою за зразком FTP-001; кожен етап починати лише після успішного попереднього. Пропи ставити тільки після проходження `checklists/first-power-up.md`.
+Після польотів на Betaflight і перепрошивки на ArduCopter; кожен етап починати лише після успішного попереднього. Пропи ставити тільки після проходження `checklists/first-power-up.md`.
 
 | Етап | Режим | Мета | Критерій успіху | Що дивитися в лозі |
 |---|---|---|---|---|

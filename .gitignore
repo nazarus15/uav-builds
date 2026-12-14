@@ -9,9 +9,6 @@
 *.bbl
 *.BFL
 *.bfl
-# Сирі дані сесій (CSV з blackbox_decode, логи пульта): Drive
-builds/*/flight-tests/sessions/**/*.csv
-builds/*/flight-tests/sessions/**/raw/
 
 # Медіа: зберігаються в Google Drive
 *.mp4

@@ -61,13 +61,7 @@ YYYY-MM-DD_rev<X>_bf<NN>_<що>.txt
 
 ## 4. Польоти й логи
 
-Програма льотних випробувань, процедури й шаблони звітів борту лежать у `builds/<борт>/flight-tests/` (README з посиланнями на Google Docs і журнал у Google Sheets). Кожен день польотів = сесія `S###`, тека створюється скриптом:
-
-```
-python tools/new_session.py --build <борт> --date YYYY-MM-DD --stage <етап> --flights <N>
-```
-
-Підсумок Blackbox для звіту: `python tools/bbl_summary.py <лог>.csv`. Нижче — загальні правила для логів ArduPilot.
+Програма перших польотів, карта польоту і журнал борту — у `builds/<борт>/flight-tests/` (README з посиланнями на Google Docs і Google Sheets). Логи Blackbox і DVR — у Drive, тека на кожен день польотів. Необов'язковий підсумок Blackbox: `python tools/bbl_summary.py <лог>.csv`. Нижче — загальні правила для логів ArduPilot.
 
 
 1. Після польоту `.bin` лог з SD-карти → Drive `UAV Builds/<борт>/Logs/`.

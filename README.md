@@ -8,7 +8,7 @@
 
 | Борт | Тип | Автопілот | Ревізія | Статус |
 |---|---|---|---|---|
-| [fpv10-mark4](builds/fpv10-mark4/) | FPV 10", рама Mark4 | Betaflight (далі ArduCopter), SpeedyBee F405 V4 | Rev A | Льотні випробування FTP-001, етап 0 |
+| [fpv10-mark4](builds/fpv10-mark4/) | FPV 10", рама Mark4 | Betaflight (далі ArduCopter), SpeedyBee F405 V4 | Rev A | Перші польоти, тест 0 |
 
 ## Структура
 
@@ -19,7 +19,7 @@ uav-builds/
 │   ├── workflow.md      ← як заводити борт, вести модифікації, називати файли
 │   └── ardupilot/       ← довідник параметрів ArduPilot
 ├── _template/           ← шаблон нового борту, копіюється цілком
-├── tools/               ← скрипти: нова льотна сесія, підсумок Blackbox
+├── tools/               ← скрипт підсумку Blackbox
 └── builds/
     └── <назва-борту>/   ← один борт = одна тека
 ```
