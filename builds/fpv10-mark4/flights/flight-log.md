@@ -2,9 +2,13 @@
 
 Лог кожного польоту лежить у Drive: [fpv10-mark4 / Logs](https://drive.google.com/drive/folders/1NXVQQtZ_zlA16kvjMNXHoBBJENK3_-Xf).
 
-## План перших польотів
+## Перші польоти: Betaflight
 
-Кожен етап починати лише після успішного попереднього. Пропи ставити тільки після проходження `checklists/first-power-up.md`.
+Програма, карта польоту і журнал — у [`../flight-tests/`](../flight-tests/). Польоти записуються в [журнал у Google Sheets](https://docs.google.com/spreadsheets/d/1IA1XM_2taOrTo3Wthm3vPPdBSVKg3SVAO4P3aW5zL8Y/edit).
+
+## Пізніше: перші польоти на ArduPilot
+
+Після польотів на Betaflight і перепрошивки на ArduCopter; кожен етап починати лише після успішного попереднього. Пропи ставити тільки після проходження `checklists/first-power-up.md`.
 
 | Етап | Режим | Мета | Критерій успіху | Що дивитися в лозі |
 |---|---|---|---|---|
@@ -17,7 +21,7 @@
 | F7 | AltHold | Autotune roll/pitch, потім yaw | Autotune завершився, PID збережені | `ATUN` |
 | F8 | Будь-який | Тест дальності відео й зв'язку | Чиста картинка, LQ у нормі | `RSSI`/LQ, потужність VTX |
 
-## Журнал
+## Журнал польотів на ArduPilot
 
 | № | Дата | Rev | Params | Пак | Час, хв | Етап / мета | Результат | Лог |
 |---|---|---|---|---|---|---|---|---|

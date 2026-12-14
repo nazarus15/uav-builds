@@ -48,7 +48,21 @@ YYYY-MM-DD_rev<X>_v<NN>_<етап>.param
 
 Кожен збережений файл = один рядок у `params/changelog.md`: які параметри змінились, з якого значення на яке і навіщо. Це головний навчальний документ: через нього видно, за що відповідає кожен параметр.
 
+## 3a. Конфігурації Betaflight
+
+Поки борт літає на Betaflight, конфігурація зберігається командою `diff all` (вкладка CLI → Save to file) у `builds/<борт>/params/betaflight/`:
+
+```
+YYYY-MM-DD_rev<X>_bf<NN>_<що>.txt
+2026-12-14_revA_bf01_baseline.txt
+```
+
+Номер `bfNN` наскрізний для борту. Кожна версія = рядок у розділі «Betaflight» файлу `params/changelog.md`. Одна зміна між польотами.
+
 ## 4. Польоти й логи
+
+Програма перших польотів, карта польоту і журнал борту — у `builds/<борт>/flight-tests/` (README з посиланнями на Google Docs і Google Sheets). Логи Blackbox і DVR — у Drive, тека на кожен день польотів. Необов'язковий підсумок Blackbox: `python tools/bbl_summary.py <лог>.csv`. Нижче — загальні правила для логів ArduPilot.
+
 
 1. Після польоту `.bin` лог з SD-карти → Drive `UAV Builds/<борт>/Logs/`.
    Назва: `YYYY-MM-DD_NN_<що-тестували>.bin`, наприклад `2026-12-20_01_first-hover.bin`.

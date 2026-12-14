@@ -5,12 +5,17 @@
 *.tlog.raw
 *.log
 *.rlog
+*.BBL
+*.bbl
+*.BFL
+*.bfl
 
 # Медіа: зберігаються в Google Drive
 *.mp4
 *.MP4
 *.avi
 *.AVI
+*.mkv
 *.mov
 *.ts
 *.jpg

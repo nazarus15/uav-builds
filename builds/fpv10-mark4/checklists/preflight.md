@@ -1,4 +1,6 @@
-# Передпольотний чеклист
+# Передпольотний чеклист (ArduPilot)
+
+> Поки борт літає на Betaflight, діє чеклист з [програми перших польотів (Google Doc)](https://docs.google.com/document/d/1-Y-JESszH9P5aCUXMQ_2c9aEaZ5xTT-a-dwUJucUBjA/edit). Цей файл — короткий чеклист для етапу ArduPilot.
 
 ## Борт
 
